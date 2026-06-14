@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}仪表盘 · 业务管理系统{% endblock %}
+{% block content %}
+<h3 class="mb-4">仪表盘 <small class="text-muted fs-6">{{ today }}</small></h3>
+<div class="row g-3 mb-4">
+  <div class="col-md-6 col-lg-3">
+    <div class="card card-stat border-start border-primary border-4 h-100">
+      <div class="card-body">
+        <div class="text-muted small">今日采购总额</div>
+        <div class="display-6 text-money">¥ {{ '%.2f'|format(stats.purchases_today) }}</div>
+        <a class="small" href="{{ url_for('purchase_list') }}">查看采购订单 →</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card card-stat border-start border-success border-4 h-100">
+      <div class="card-body">
+        <div class="text-muted small">今日销售总额</div>
+        <div class="display-6 text-money">¥ {{ '%.2f'|format(stats.sales_today) }}</div>
+        <a class="small" href="{{ url_for('sales_list') }}">查看销售订单 →</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card card-stat border-start border-warning border-4 h-100">
+      <div class="card-body">
+        <div class="text-muted small">待处理售后</div>
+        <div class="display-6">{{ stats.aftersales_open }}</div>
+        <a class="small" href="{{ url_for('aftersales_list') }}">查看售后 →</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card card-stat border-start border-info border-4 h-100">
+      <div class="card-body">
+        <div class="text-muted small">已完成售后</div>
+        <div class="display-6">{{ stats.aftersales_closed }}</div>
+        <a class="small" href="{{ url_for('profit_report') }}">查看利润报表 →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">快捷操作</h5>
+        <div class="d-grid gap-2 d-md-flex flex-wrap">
+          <a class="btn btn-outline-primary" href="{{ url_for('purchase_new') }}">+ 新增采购单</a>
+          <a class="btn btn-outline-success" href="{{ url_for('sales_new') }}">+ 新增销售单</a>
+          <a class="btn btn-outline-warning" href="{{ url_for('aftersales_new') }}">+ 新增售后单</a>
+          <a class="btn btn-outline-secondary" href="{{ url_for('profit_report') }}">利润报表</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">系统信息</h5>
+        <ul class="list-unstyled mb-0 small">
+          <li>当前账号：<strong>{{ g.user.username }}</strong>
+            {% if g.user.role == 'admin' %}
+              <span class="badge bg-warning text-dark">管理员</span>
+            {% else %}
+              <span class="badge bg-secondary">普通用户</span>
+            {% endif %}
+          </li>
+          <li>系统用户数：{{ stats.users }}</li>
+          <li>数据库：SQLite（文件 <code>business.db</code>）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

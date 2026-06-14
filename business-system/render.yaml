@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: business-system
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn wsgi:app"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.13
+      - key: DATABASE
+        value: /tmp/business.db
+      - key: SECRET_KEY
+        generateValue: true
+    autoDeploy: true

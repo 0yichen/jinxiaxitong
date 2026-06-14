@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ '编辑' if existing else '新增' }}售后单 · 业务管理系统{% endblock %}
+{% block content %}
+<h3 class="mb-3">{{ '编辑' if existing else '新增' }}售后单</h3>
+
+<form method="post" class="card card-body" style="max-width: 820px;">
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">型号 <span class="text-danger">*</span></label>
+      <input class="form-control" name="model" required value="{{ form.model }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">客户 <span class="text-danger">*</span></label>
+      <input class="form-control" name="customer" required value="{{ form.customer }}">
+    </div>
+    <div class="col-12">
+      <label class="form-label">问题描述 <span class="text-danger">*</span></label>
+      <textarea class="form-control" name="issue" rows="2" required>{{ form.issue }}</textarea>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">状态</label>
+      <select class="form-select" name="status">
+        {% for s in statuses %}
+          <option value="{{ s }}" {% if form.status == s %}selected{% endif %}>
+            {{ status_labels[s] }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">处理人</label>
+      <select class="form-select" name="handler_id">
+        <option value="">（未指派）</option>
+        {% for u in users %}
+          <option value="{{ u.id }}" {% if form.handler_id|string == u.id|string %}selected{% endif %}>
+            {{ u.username }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">成本</label>
+      <input class="form-control" name="cost" type="number" min="0" step="0.01"
+             value="{{ form.cost }}">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">开启日期 <span class="text-danger">*</span></label>
+      <input class="form-control" name="opened_at" type="date" required
+             value="{{ form.opened_at }}">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">结案日期（可空）</label>
+      <input class="form-control" name="closed_at" type="date"
+             value="{{ form.closed_at }}">
+    </div>
+    <div class="col-12">
+      <label class="form-label">备注</label>
+      <textarea class="form-control" name="remark" rows="2">{{ form.remark }}</textarea>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <button class="btn btn-warning" type="submit">保存</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('aftersales_list') }}">取消</a>
+  </div>
+</form>
+{% endblock %}

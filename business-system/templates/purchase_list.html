@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}采购订单 · 业务管理系统{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">采购订单</h3>
+  <a class="btn btn-primary" href="{{ url_for('purchase_new') }}">+ 新增采购单</a>
+</div>
+
+<form class="card card-body mb-3" method="get">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label small mb-1">起始日期</label>
+      <input type="date" class="form-control" name="from" value="{{ filters.from }}">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small mb-1">结束日期</label>
+      <input type="date" class="form-control" name="to" value="{{ filters.to }}">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small mb-1">供应商（模糊）</label>
+      <input class="form-control" name="supplier" list="supplier_list"
+             value="{{ filters.supplier }}" placeholder="可输入关键字">
+      <datalist id="supplier_list">
+        {% for s in suppliers %}<option value="{{ s }}">{% endfor %}
+      </datalist>
+    </div>
+    <div class="col-md-3">
+      <button class="btn btn-outline-primary" type="submit">筛选</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('purchase_list') }}">重置</a>
+    </div>
+  </div>
+</form>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>日期</th><th>型号</th><th>数量</th><th>单价</th>
+          <th>总额</th><th>供应商</th><th>录单员</th>
+          <th>备注</th><th class="text-end">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r.purchase_date }}</td>
+          <td><code>{{ r.model }}</code></td>
+          <td>{{ r.quantity }}</td>
+          <td class="text-money">¥ {{ '%.2f'|format(r.unit_price) }}</td>
+          <td class="text-money">¥ {{ '%.2f'|format(r.quantity * r.unit_price) }}</td>
+          <td>{{ r.supplier }}</td>
+          <td>{{ r.operator_name }}</td>
+          <td class="text-truncate" style="max-width:200px;">{{ r.remark }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary"
+               href="{{ url_for('purchase_edit', pid=r.id) }}">编辑</a>
+            <form method="post" class="d-inline"
+                  action="{{ url_for('purchase_delete', pid=r.id) }}"
+                  onsubmit="return confirm('确认删除该采购单？');">
+              <button class="btn btn-sm btn-outline-danger" type="submit">删除</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center text-muted py-4">暂无数据</td></tr>
+        {% endfor %}
+      </tbody>
+      <tfoot class="table-light">
+        <tr>
+          <th colspan="4" class="text-end">合计（{{ rows|length }} 条）：</th>
+          <th class="text-money">¥ {{ '%.2f'|format(total) }}</th>
+          <th colspan="4"></th>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+{% endblock %}

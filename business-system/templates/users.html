@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}用户管理 · 业务管理系统{% endblock %}
+{% block content %}
+<h3 class="mb-3">用户管理</h3>
+
+<div class="row g-3">
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header">新增用户</div>
+      <div class="card-body">
+        <form method="post" action="{{ url_for('users_new') }}">
+          <div class="mb-2">
+            <label class="form-label small">账号</label>
+            <input class="form-control" name="username" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">初始密码（≥6 位）</label>
+            <input class="form-control" name="password" type="password" required minlength="6">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">角色</label>
+            <select class="form-select" name="role">
+              <option value="user" selected>普通用户</option>
+              <option value="admin">管理员</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit">创建</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header">已有用户</div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th><th>账号</th><th>角色</th><th>创建时间</th>
+              <th class="text-end">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in rows %}
+            <tr>
+              <td>{{ u.id }}</td>
+              <td><strong>{{ u.username }}</strong></td>
+              <td>
+                <form method="post" class="d-inline"
+                      action="{{ url_for('users_change_role', uid=u.id) }}">
+                  <select class="form-select form-select-sm d-inline-block w-auto"
+                          name="role" onchange="this.form.submit()">
+                    <option value="user" {% if u.role == 'user' %}selected{% endif %}>普通用户</option>
+                    <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>管理员</option>
+                  </select>
+                </form>
+              </td>
+              <td class="small">{{ u.created_at }}</td>
+              <td class="text-end">
+                <form method="post" class="d-inline"
+                      action="{{ url_for('users_change_password', uid=u.id) }}"
+                      onsubmit="return pwPrompt(this);">
+                  <input type="hidden" name="new_password" value="">
+                  <button class="btn btn-sm btn-outline-secondary" type="submit">改密码</button>
+                </form>
+                <form method="post" class="d-inline"
+                      action="{{ url_for('users_delete', uid=u.id) }}"
+                      onsubmit="return confirm('确认删除用户 {{ u.username }}？');">
+                  <button class="btn btn-sm btn-outline-danger" type="submit">删除</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

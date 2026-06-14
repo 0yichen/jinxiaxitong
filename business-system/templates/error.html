@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · 业务管理系统{% endblock %}
+{% block content %}
+<div class="text-center my-5">
+  <h1 class="display-4">{{ code }}</h1>
+  <p class="lead text-muted">{{ message }}</p>
+  <a class="btn btn-outline-primary" href="{{ url_for('dashboard') }}">返回仪表盘</a>
+</div>
+{% endblock %}

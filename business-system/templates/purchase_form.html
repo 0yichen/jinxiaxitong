@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ '编辑' if existing else '新增' }}采购单 · 业务管理系统{% endblock %}
+{% block content %}
+<h3 class="mb-3">{{ '编辑' if existing else '新增' }}采购单</h3>
+
+<form method="post" class="card card-body" style="max-width: 720px;">
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">型号 <span class="text-danger">*</span></label>
+      <input class="form-control" name="model" required value="{{ form.model }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">供应商 <span class="text-danger">*</span></label>
+      <input class="form-control" name="supplier" required value="{{ form.supplier }}">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">数量 <span class="text-danger">*</span></label>
+      <input class="form-control" name="quantity" type="number" min="1" step="1"
+             required value="{{ form.quantity }}">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">单价 <span class="text-danger">*</span></label>
+      <input class="form-control" name="unit_price" type="number" min="0" step="0.01"
+             required value="{{ form.unit_price }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">采购日期 <span class="text-danger">*</span></label>
+      <input class="form-control" name="purchase_date" type="date" required
+             value="{{ form.purchase_date }}">
+    </div>
+    <div class="col-12">
+      <label class="form-label">备注</label>
+      <textarea class="form-control" name="remark" rows="2">{{ form.remark }}</textarea>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <button class="btn btn-primary" type="submit">保存</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('purchase_list') }}">取消</a>
+  </div>
+</form>
+{% endblock %}

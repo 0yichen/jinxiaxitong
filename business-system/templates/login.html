@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}登录 · 业务管理系统{% endblock %}
+{% block content %}
+<div class="row justify-content-center" style="margin-top: 4rem;">
+  <div class="col-md-5 col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h4 class="mb-3 text-center">业务管理系统</h4>
+        <p class="text-muted small text-center">请使用账号登录</p>
+        {% if error %}
+        <div class="alert alert-danger py-2">{{ error }}</div>
+        {% endif %}
+        <form method="post" action="{{ url_for('login') }}">
+          <div class="mb-3">
+            <label class="form-label">账号</label>
+            <input class="form-control" name="username" required autofocus
+                   value="{{ request.form.username or '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">密码</label>
+            <input class="form-control" name="password" type="password" required>
+          </div>
+          <button class="btn btn-primary w-100" type="submit">登录</button>
+        </form>
+        <p class="text-muted small mt-3 mb-0 text-center">
+          初始管理员：<code>admin / admin123</code>（登录后请立即修改）
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}售后登记 · 业务管理系统{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">售后登记</h3>
+  <a class="btn btn-warning" href="{{ url_for('aftersales_new') }}">+ 新增售后单</a>
+</div>
+
+<form class="card card-body mb-3" method="get">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label small mb-1">状态</label>
+      <select class="form-select" name="status">
+        <option value="">全部</option>
+        {% for s in status_labels %}
+          <option value="{{ s }}" {% if current_status == s %}selected{% endif %}>
+            {{ status_labels[s] }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <button class="btn btn-outline-primary" type="submit">筛选</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('aftersales_list') }}">重置</a>
+    </div>
+  </div>
+</form>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th><th>开启日期</th><th>型号</th><th>客户</th>
+          <th>问题</th><th>状态</th><th>处理人</th>
+          <th>成本</th><th>结案日期</th>
+          <th class="text-end">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>#{{ r.id }}</td>
+          <td>{{ r.opened_at }}</td>
+          <td><code>{{ r.model }}</code></td>
+          <td>{{ r.customer }}</td>
+          <td class="text-truncate" style="max-width:240px;">{{ r.issue }}</td>
+          <td>
+            <span class="badge badge-status-{{ r.status }}">{{ status_labels[r.status] }}</span>
+          </td>
+          <td>{{ r.handler_name or '-' }}</td>
+          <td class="text-money">¥ {{ '%.2f'|format(r.cost) }}</td>
+          <td>{{ r.closed_at or '-' }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-primary"
+               href="{{ url_for('aftersales_detail', aid=r.id) }}">详情</a>
+            <a class="btn btn-sm btn-outline-secondary"
+               href="{{ url_for('aftersales_edit', aid=r.id) }}">编辑</a>
+            <form method="post" class="d-inline"
+                  action="{{ url_for('aftersales_delete', aid=r.id) }}"
+                  onsubmit="return confirm('确认删除该售后单？');">
+              <button class="btn btn-sm btn-outline-danger" type="submit">删除</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="10" class="text-center text-muted py-4">暂无数据</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
